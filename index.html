@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="output.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <title>Yummy</title>
+  </head>
+  <body
+    class="bg-[#0D0D0D] flex flex-col justify-center items-center p-8 overflow-x-hidden"
+  >
+    <div
+      class="loader-container fixed top-0 left-0 w-full h-full bg-[#0D0D0D] flex justify-center items-center z-[1000]"
+    >
+      <div class="loader"></div>
+    </div>
+
+    <div
+      id="sidebar"
+      class="side-nav-menu min-h-screen fixed top-0 left-[-255px] flex w-80 z-50"
+    >
+      <div
+        class="nav-tab bg-[#0D0D0D] flex flex-col justify-between min-h-screen p-6 w-4/5"
+      >
+        <div class="links">
+          <ul>
+            <li
+              onclick="showSearchPage()"
+              class="py-2 relative cursor-pointer text-white w-full text-base truncate"
+            >
+              Search
+            </li>
+            <li
+              onclick="fetchCategories()"
+              class="py-2 relative cursor-pointer text-white w-full text-base truncate"
+            >
+              Categories
+            </li>
+            <li
+              onclick="fetchArea()"
+              class="py-2 relative cursor-pointer text-white w-full text-base truncate"
+            >
+              Area
+            </li>
+            <li
+              onclick="fetchIngredients()"
+              class="py-2 relative cursor-pointer text-white w-full text-base truncate"
+            >
+              Ingredients
+            </li>
+            <li
+              onclick="showContactForm()"
+              class="py-2 relative cursor-pointer text-white w-full text-base truncate"
+            >
+              Contact Us
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-footer">
+          <div class="flex flex-col gap-2">
+            <ul class="flex gap-4">
+              <li class="text-white text-base">
+                <i class="fa-brands fa-facebook"></i>
+              </li>
+              <li class="text-white text-base">
+                <i class="fa-brands fa-x-twitter"></i>
+              </li>
+              <li class="text-white text-base">
+                <i class="fa-brands fa-linkedin"></i>
+              </li>
+            </ul>
+            <h3 class="text-white">
+              Copyright HAMADA © 2019 All Rights Reserved.
+            </h3>
+          </div>
+        </div>
+      </div>
+      <div
+        class="nav-header bg-white flex flex-col justify-between items-center min-h-screen p-1 py-7 w-1/5"
+      >
+        <div class="logo">
+          <img src="image/logo.png" alt="Logo" class="w-full" />
+        </div>
+        <div class="toggle-btn cursor-pointer">
+          <i
+            id="toggleBtn"
+            class="fa-solid fa-bars text-3xl cursor-pointer"
+          ></i>
+        </div>
+        <div
+          class="icons flex flex-col gap-6 justify-center items-center text-black"
+        >
+          <i
+            class="fa-solid fa-home cursor-pointer"
+            onclick="backToHome();"
+          ></i>
+          <i class="fa-solid fa-share-nodes cursor-pointer"></i>
+        </div>
+      </div>
+    </div>
+    <div
+      class="max-w-6xl flex justify-center items-center w-full gap-7"
+      id="searchContainer"
+    ></div>
+    <div
+      class="container w-[90%] mx-auto flex justify-center items-center"
+      id="content"
+    ></div>
+  </body>
+  <script src="js/main.js"></script>
+</html>
